@@ -1,0 +1,67 @@
+/* In without_login.css */
+
+body {
+    display: flex;              /* 1. ทำให้ body เป็น flex container */
+    flex-direction: column;     /* 2. จัดเรียง item (img และ div.container) ในแนวตั้ง */
+    align-items: center;        /* 3. จัด item ให้อยู่ตรงกลางในแนวนอน */
+    justify-content: center;    /* 4. จัด block ทั้งหมด (รูป + ข้อความ) ให้อยู่กลางหน้าจอในแนวตั้ง */
+    min-height: 80vh;          /* 5. ทำให้ body สูงเต็มหน้าจอ เพื่อให้ justify-content ทำงานได้ */
+    margin: 0;                  /* ลบ margin เริ่มต้นของ body */
+    padding: 20px;              /* เพิ่ม padding รอบๆ เล็กน้อย */
+    box-sizing: border-box;     /* ให้ padding รวมอยู่ในขนาดของ body */
+    font-family: sans-serif;    /* (Optional) กำหนด font */
+    gap: 20px; /* (Optional) เพิ่มช่องว่างระหว่างรูปกับกล่องข้อความ */
+    background-color: #efefef;
+}
+
+img {
+    /* height: 300px; ถูกกำหนดด้วย inline style แล้ว */
+    max-width: 100%;        /* ทำให้รูปไม่ล้นจอในหน้าจอเล็ก */
+    height: auto;           /* รักษาอัตราส่วนเมื่อปรับขนาดด้วย max-width */
+    display: block;         /* ทำให้รูปภาพมีพฤติกรรมเป็น block (ดีต่อการจัด layout) */
+}
+
+.container {
+    text-align: center;     /* จัดข้อความและปุ่มใน container ให้อยู่ตรงกลาง */
+    padding: 25px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* (Optional) เพิ่มเงา */
+    max-width: 300px; /* (Optional) จำกัดความกว้างสูงสุดของกล่องข้อความ */
+    width: 50%;       /* (Optional) ให้มีความกว้างเกือบเต็มในจอเล็ก */
+}
+
+.container h1 {
+    margin-top: 0; /* เอา margin บนของ h1 ออก */
+    color: #d9534f; /* (Optional) สีตัวอักษรสำหรับ header */
+}
+
+#countdown-message {
+    margin-top: 15px;
+    color: #555;
+}
+
+#back-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    background-color: #4977e1; /* (Optional) สีปุ่ม */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+#back-button:hover {
+     background-color: #174ae6; /* (Optional) สีปุ่มเมื่อ hover */
+}
+
+#timer{
+    font-size: 1.5em;
+    color: #0b0bff; /* (Optional) สีตัวอักษรสำหรับ timer */
+    font-weight: bold;
+    margin-top: 10px;
+    text-align: center;
+}

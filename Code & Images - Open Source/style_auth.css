@@ -1,0 +1,97 @@
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.auth-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important */
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #5cb85c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #4cae4c;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 4px;
+    color: #fff;
+    background-color: #d9534f; /* Error red */
+}
+
+.message a {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Success message style (add class="success" in PHP if needed) */
+.message.success {
+     background-color: #5cb85c; /* Success green */
+}
+
+
+p {
+    margin-top: 20px;
+    color: #777;
+}
+
+p a {
+    color: #0275d8;
+    text-decoration: none;
+}
+
+p a:hover {
+    text-decoration: underline;
+}
+
+.auth-container .back {
+    text-align: right; /* จัดข้อความและลิงก์ภายใน div นี้ไปทางขวา */
+    margin-top: 45px;  /* เพิ่มระยะห่างด้านบนเล็กน้อย (ปรับค่าตามต้องการ) */
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Required - IDHANY</title>
+    <link rel="stylesheet" href="without_login.css">
+</head>
+<body>
+    <!-- เอา width="auto" ออก -->
+    <img src="images/Miku1.png" style="height: 350px;">
+    <div class="container">
+        <h1>Login Required</h1>
+        <p>You have to login first to use this page.</p>
+        <p id="countdown-message">Redirecting back in <span id="timer">3</span> seconds...</p>
+        <button id="back-button">Go Back Now</button>
+    </div>
+<script> // for countdown page
+    (function() {
+    let timeLeft = 3; // จำนวนวินาทีเริ่มต้น
+    const timerElement = document.getElementById('timer');
+    const backButton = document.getElementById('back-button');
+    const countdownMessage = document.getElementById('countdown-message'); // ยังคงเก็บไว้ เผื่อต้องการใช้ในอนาคต
+
+    // ฟังก์ชันสำหรับเปลี่ยนหน้าไปที่ index.html
+    function redirectToIndex() {
+        window.location.href = 'Home.php'; // go to Home.php
+    }
+
+    // ตั้งค่าตัวนับเวลาถอยหลัง
+    const countdownInterval = setInterval(() => {
+        timeLeft--;
+        if (timerElement) {
+            timerElement.textContent = timeLeft;
+        }
+
+        if (timeLeft <= 0) {
+            clearInterval(countdownInterval); // หยุดนับเวลา
+            redirectToIndex(); // ไปยังหน้า index.html
+        }
+    }, 1000); // ทำงานทุกๆ 1 วินาที
+
+    // เพิ่ม event listener ให้ปุ่มกดกลับ anchor ก็ได้
+    if (backButton) {
+        backButton.addEventListener('click', () => {
+            clearInterval(countdownInterval); // หยุดนับเวลาก่อนถ้ายังทำงานอยู่
+            redirectToIndex(); // ไปยังหน้า index.html ทันทีเมื่อคลิก
+        });
+    }
+
+    // แสดงค่าเริ่มต้นทันที
+    if (timerElement) {
+        timerElement.textContent = timeLeft;
+    }
+
+})(); // ใช้ IIFE
+</script>
+</body>
+</html>

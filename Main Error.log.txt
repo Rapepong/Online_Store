@@ -1,0 +1,19 @@
+--- ปัญหาที่พบเจอ ---
+
+ในหน้า index.php หรือ หน้า store เมื่อกดซื้อสินค้าที่ไม่ได้อยู่หน้าบนสุดแล้วหน้ามันจะ refresh ทุกทีเวลากด +/- ซื้อของหรือลบของ
+แก้ปัญหาแบบ AJAX:ทำให้ code ฉลาดขึ้น ไม่ต้อง refesh ใหม่ทุกรอบเวลา order
+
+ไม่ได้ใช้ JavaScript ดึงข้อมูลมาแสดงผลในหน้าเดิม หน้า Home (Single Page Application - SPA) เพราะ ไม่ศึกษามาให้ดีก่อนทำ
+
+ไม่ได้ใช้ Framework,Library ต่างๆมาให้เกิดประโยชน์มากกว่านี้(แทบไม่ได้ใช้เลยใช้แค่ Map Leaflet แค่นั้นเลย เพราะ Google Map API ใช้ไม่ได้ เพราะมันต้อง link กับ credit card)
+
+------
+
+ผมได้ deploy project web programming ลง server 10.1.3.40 ทั้ง filezilla และ database แล้วครับ แต่ปรากฏว่า มัน error ไม่สามารถส่ง data JSON ให้ server side ได้ แต่ใน xampp(localhost) ไม่มีปัญหาเลยครับ (code เดียวกันแค่เปลี่ยน Environment) คาดว่าปัญหานี้น่าจะเกิดจาก สิทธิ์ของผู้ใช้ฐานข้อมูล 10.1.3.40 (Database User Permissions): เป็นไปได้ว่า User ที่ใช้เชื่อมต่อฐานข้อมูล (จาก db_connect.php) มีสิทธิ์ SELECT, INSERT (สำหรับ Login/Register) แต่ ไม่มีสิทธิ์ UPDATE หรือ DELETE บน table database (test SQL มาแล้วมันไม่ได้จริง ที่มันชอบขึ้น error rejected ใน database ที่เราเคยไปถามสำนักคอม)
+
+
+สรุป : Deploy project แล้วมัน error เลยทำให้ feature บางส่วนใช้งานไม่ได้ ปัญหาไม่ได้อยู่ที่เราปัญหาอยู่ที่ Database SWU server 10.1.3.40
+
+/* ปัญหาที่พบบ่อยที่สุด การส่งไฟล์ JSON ตั้งแต่ต้นยันจบ */
+
+ALTER TABLE ชื่อตาราง AUTO_INCREMENT = 1;
